@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balcony Plant Finder – which plants suit your balcony? (India)</title>
+<meta name="description" content="Answer 5 quick questions about sunlight, space, time and pets, and get balcony and indoor plants that suit your home in India – with local names and pet safety.">
+<style>
+:root{--brand:#2E7D32;--brand2:#E08A00;--ink:#1f2333;--muted:#5f6368;--line:#e3e5ea;--bg:#f6f8f6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.gt{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+.gt h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .3em;color:var(--brand)}
+.gt .lead{color:var(--muted);margin:0 0 18px}
+.gt .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.gt fieldset{border:0;margin:0 0 14px;padding:0}.gt legend{font-weight:700;margin-bottom:8px}
+.gt .opts{display:flex;flex-wrap:wrap;gap:8px}
+.gt .opts label{display:flex;gap:7px;align-items:center;border:1px solid #cfd4dc;border-radius:10px;padding:8px 12px;cursor:pointer;background:#fff}
+.gt .opts input{accent-color:var(--brand)}
+.gt .opts label:has(input:checked){border-color:var(--brand);background:#eef6ee}
+.gt .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gt .pl{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gt .pl h3{margin:0;font-size:1.08rem}.gt .pl .loc{color:var(--muted);font-size:.88rem}
+.gt .tags{display:flex;flex-wrap:wrap;gap:6px}.gt .tag{font-size:.78rem;background:#f1f3f4;border-radius:20px;padding:2px 9px}
+.gt .tag.safe{background:#e3f4e5;color:#1b5e20}.gt .tag.toxic{background:#fde8e6;color:#b3261e}.gt .tag.check{background:#fff4e0;color:#8a5200}
+.gt .pl a{margin-top:auto;display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px;text-align:center}
+.gt .pl a.alt{background:var(--brand2)}
+.gt .note{font-size:.88rem;color:var(--muted)}
+.gt a{color:var(--brand)}
+.gt .count{font-weight:700;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="gt" id="finder-tool">
+  <h1>Balcony Plant Finder</h1>
+  <p class="lead">Answer 5 quick questions and see plants that will be happy on your balcony, window or terrace – with Hindi/Bengali names, care level and pet safety.</p>
+
+  <div class="card">
+    <fieldset><legend>1. How much direct sun does the spot get?</legend><div class="opts">
+      <label><input type="radio" name="sun" value="0"> Under 2 hours / bright indoor</label>
+      <label><input type="radio" name="sun" value="1"> 2–4 hours</label>
+      <label><input type="radio" name="sun" value="2" checked> 4–6 hours</label>
+      <label><input type="radio" name="sun" value="3"> 6+ hours, open terrace</label></div></fieldset>
+    <fieldset><legend>2. How much space do you have?</legend><div class="opts">
+      <label><input type="radio" name="space" value="0"> Shelf, railing or windowsill</label>
+      <label><input type="radio" name="space" value="1" checked> A few floor pots</label>
+      <label><input type="radio" name="space" value="2"> Big pots / terrace</label></div></fieldset>
+    <fieldset><legend>3. How much time can you give?</legend><div class="opts">
+      <label><input type="radio" name="care" value="0"> Very little – easy plants only</label>
+      <label><input type="radio" name="care" value="1" checked> A few minutes most days</label>
+      <label><input type="radio" name="care" value="2"> I enjoy gardening</label></div></fieldset>
+    <fieldset><legend>4. What do you want most? (pick any)</legend><div class="opts">
+      <label><input type="checkbox" name="goal" value="flower" checked> Flowers</label>
+      <label><input type="checkbox" name="goal" value="green"> Green leaves / indoor look</label>
+      <label><input type="checkbox" name="goal" value="food"> Herbs, vegetables, fruit</label>
+      <label><input type="checkbox" name="goal" value="scent"> Fragrance & pooja plants</label></div></fieldset>
+    <fieldset><legend>5. Pets or small children at home?</legend><div class="opts">
+      <label><input type="radio" name="pets" value="0" checked> No</label>
+      <label><input type="radio" name="pets" value="1"> Yes – hide plants marked "keep away"</label></div></fieldset>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <div class="count" id="count"></div>
+    <div class="grid" id="out"></div>
+    <p class="note">Pet labels: <b>pet-safe</b> = listed as non-toxic to cats and dogs by the <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants" rel="nofollow noopener" target="_blank">ASPCA plant list</a>; <b>keep away</b> = known to be toxic if chewed; <b>check first</b> = not clearly listed – keep out of reach to be safe. Sun and care needs are general guides; heat, wind and pot size also matter.</p>
+  </div>
+</div>
+<script>
+(function(){
+  // name, local names, search term, sunMin, sunMax, size(0-2), care(0-2), goals, pet(safe|toxic|check), tip
+  var P=[
+    ["Money Plant","Golden pothos","money plant",0,2,0,0,["green"],"toxic","Grows in soil or water; trim long stems."],
+    ["Snake Plant","Sansevieria","snake plant",0,3,0,0,["green"],"toxic","Water only when the soil is fully dry."],
+    ["ZZ Plant","Zamioculcas","zz plant",0,1,0,0,["green"],"toxic","Very low water; good for dim corners."],
+    ["Spider Plant","Chlorophytum","spider plant",0,2,0,0,["green"],"safe","Makes baby plants you can pot up."],
+    ["Peace Lily","Spathiphyllum","peace lily",0,1,0,1,["green","flower"],"toxic","Droops when thirsty, perks up after water."],
+    ["Areca Palm","Butterfly palm","areca palm",0,2,1,1,["green"],"safe","Bright light, no harsh afternoon sun."],
+    ["Parlor Palm","Chamaedorea","parlor palm",0,1,0,0,["green"],"safe","Slow, neat palm for indoors."],
+    ["Boston Fern","Fern","boston fern",0,1,0,1,["green"],"safe","Likes humid air; keep soil lightly moist."],
+    ["Calathea","Prayer plant","calathea",0,1,0,2,["green"],"safe","Patterned leaves; avoid direct sun."],
+    ["Peperomia","Baby rubber plant","peperomia",0,1,0,0,["green"],"safe","Small and tidy; let soil dry a little."],
+    ["Syngonium","Arrowhead plant","syngonium",0,1,0,0,["green"],"toxic","Pinch tips for a bushy plant."],
+    ["Aglaonema","Chinese evergreen","aglaonema",0,1,0,0,["green"],"toxic","Coloured leaves even in low light."],
+    ["Rubber Plant","Ficus elastica","rubber plant",1,2,1,0,["green"],"toxic","Wipe the big leaves to keep them glossy."],
+    ["Anthurium","Flamingo flower","anthurium",0,1,0,1,["flower"],"toxic","Bright indirect light for long-lasting blooms."],
+    ["Jade Plant","Crassula","jade plant",2,3,0,0,["green"],"toxic","Succulent; water sparingly."],
+    ["Aloe Vera","Ghritkumari","aloe vera",2,3,0,0,["green"],"toxic","Needs sun and fast-draining soil."],
+    ["Tulsi","Holy basil","tulsi",2,3,0,1,["scent","food"],"check","Pinch flower spikes for more leaves."],
+    ["Mogra","Arabian jasmine, Bel","mogra",2,3,1,1,["flower","scent"],"check","Sweet-scented summer flowers; needs sun."],
+    ["Jasmine (Chameli)","Jasminum officinale","chameli",2,3,1,1,["flower","scent"],"safe","Climber; give it a small support."],
+    ["Rose","Gulab","rose",3,3,1,2,["flower","scent"],"safe","Full sun, regular feeding and pruning."],
+    ["Hibiscus","Jaba, Gudhal","hibiscus",2,3,1,1,["flower","scent"],"check","More sun = more flowers; used in pooja."],
+    ["Ixora","Rangan","ixora",2,3,1,1,["flower","scent"],"check","Clusters of flowers through the warm months."],
+    ["Adenium","Desert rose","adenium",3,3,0,0,["flower"],"toxic","Loves heat; very little water."],
+    ["Bougainvillea","Kagaj phool","bougainvillea",3,3,2,0,["flower"],"check","Flowers best when kept a little dry."],
+    ["Periwinkle","Nayantara, Sadabahar","periwinkle",2,3,0,0,["flower"],"toxic","Flowers almost all year in warm weather."],
+    ["Portulaca","9 o'clock flower","portulaca",3,3,0,0,["flower"],"check","Opens in morning sun; easy from cuttings."],
+    ["Marigold","Genda","marigold",3,3,0,0,["flower","scent"],"check","Easy from seed; used in pooja garlands."],
+    ["Chilli","Lanka, Mirch","chilli",3,3,0,1,["food"],"check","Needs full sun and regular water."],
+    ["Lemon in a pot","Kagzi nimbu","lemon",3,3,2,1,["food","scent"],"toxic","Big pot, full sun, steady watering."],
+    ["Curry Leaf","Kari patta","curry leaf",2,3,1,1,["food","scent"],"check","Pick leaves often to keep it bushy."],
+    ["Lemongrass","Gandhatrina","lemongrass",3,3,1,0,["food","scent"],"toxic","Fast grower; cut leaves for tea."],
+    ["Mint","Pudina","mint",1,2,0,1,["food","scent"],"toxic","Keep in its own pot; it spreads."],
+    ["Raat ki Rani","Night jasmine (Cestrum)","raat ki rani",2,3,2,1,["scent"],"toxic","Strong night scent; plant away from bedrooms."],
+    ["Cactus","Mixed cacti","cactus",3,3,0,0,["green"],"check","Full sun, sandy soil, rare watering."]
+  ];
+  var LBL={safe:"pet-safe",toxic:"keep away",check:"check first"},CARE=["easy","medium care","needs time"],SIZE=["small","medium","large"];
+  var root=document.getElementById("finder-tool"),out=document.getElementById("out"),count=document.getElementById("count");
+  var host=location.hostname.replace(/^www\./,""),onSite=/^(krisikart\.com|nursery-plant\.com)$/.test(host);
+  function link(site,q){return "https://"+site+"/?s="+encodeURIComponent(q)+"&post_type=product";}
+  function val(n){var e=root.querySelector('input[name='+n+']:checked');return e?+e.value:0;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    var sun=val("sun"),space=val("space"),care=val("care"),pets=val("pets"),goals=[].map.call(root.querySelectorAll('input[name=goal]:checked'),function(e){return e.value});
+    var res=P.filter(function(p){return sun>=p[3]&&sun<=p[4]&&p[5]<=space&&p[6]<=care&&!(pets&&p[8]==="toxic")})
+      .map(function(p){var s=0;p[7].forEach(function(g){if(goals.indexOf(g)>-1)s+=2});s-=p[6]*0.5;return [s,p];})
+      .filter(function(x){return !goals.length||x[0]>0})
+      .sort(function(a,b){return b[0]-a[0]});
+    count.textContent=res.length?res.length+" plants suit your spot":"No exact match – try more sun hours, more space or more care time.";
+    out.innerHTML=res.map(function(x){var p=x[1];
+      var btn=onSite?'<a href="'+link(host,p[2])+'">See '+esc(p[0])+'</a>'
+        :'<a href="'+link("krisikart.com",p[2])+'">Krisikart</a> <a class="alt" href="'+link("nursery-plant.com",p[2])+'">Nursery Plant</a>';
+      return '<div class="pl"><h3>'+esc(p[0])+'</h3><div class="loc">'+esc(p[1])+'</div><div class="tags"><span class="tag">'+CARE[p[6]]+'</span><span class="tag">'+SIZE[p[5]]+'</span><span class="tag '+p[8]+'">'+LBL[p[8]]+'</span></div><div class="note">'+esc(p[9])+'</div>'+(onSite?btn:'<div style="display:flex;gap:6px;margin-top:auto">'+btn+'</div>')+'</div>';}).join("");
+  }
+  root.addEventListener("change",render);render();
+})();
+</script>
+</body>
+</html>
